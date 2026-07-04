@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<title>Glaucia Soares — Enfermagem Integrativa | São José do Rio Preto</title>
+<meta name="description" content="Clínica de Enfermagem Integrativa em São José do Rio Preto. Consulta integrativa personalizada, biorressonância, mapeamento bioinformacional, terapia com água vitalizada e cuidado de Enfermagem clássica e homecare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde-profundo:#22392f;
+  --verde-salvia:#7d9284;
+  --areia:#efe9df;
+  --areia-clara:#f7f4ee;
+  --dourado:#b0894a;
+  --tinta:#1e2721;
+  --branco:#fdfcfa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;color:var(--tinta);background:var(--branco);line-height:1.7;font-size:17px}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.2}
+img{max-width:100%;height:auto}
+a{color:inherit}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:rgba(253,252,250,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(34,57,47,.08);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(34,57,47,.08)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.75rem;letter-spacing:.04em;color:var(--verde-profundo);text-decoration:none;line-height:1.05}
+.logo small{display:block;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--verde-salvia);font-weight:500;margin-top:.15rem}
+.logo em{font-style:italic;color:var(--dourado)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta);transition:color .2s}
+.nav-links a:hover,.nav-links a:focus{color:var(--dourado)}
+.nav-cta{background:var(--verde-profundo);color:var(--branco)!important;padding:.55rem 1.3rem;border-radius:99px;font-weight:400}
+.nav-cta:hover{background:var(--dourado);color:var(--branco)!important}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:.5rem}
+.hamburger span{display:block;width:24px;height:2px;background:var(--verde-profundo);margin:5px 0;transition:.3s}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(165deg,var(--areia-clara) 0%,var(--areia) 60%,#e4ddd0 100%);padding:8rem 5vw 6rem}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:2}
+.eyebrow{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado);margin-bottom:1.4rem;font-weight:500}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem);color:var(--verde-profundo);max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--dourado)}
+.hero p{max-width:52ch;margin-top:1.6rem;font-size:1.1rem;color:#3d4a41}
+.hero-actions{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;padding:.9rem 2rem;border-radius:99px;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;font-weight:400;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--verde-profundo);color:var(--branco);box-shadow:0 8px 24px rgba(34,57,47,.25)}
+.btn-primary:hover{background:#2d4a3d}
+.btn-ghost{border:1px solid var(--verde-profundo);color:var(--verde-profundo)}
+.btn-ghost:hover{background:var(--verde-profundo);color:var(--branco)}
+/* ondas de frequência — assinatura visual */
+.waves{position:absolute;bottom:-2px;left:0;width:100%;z-index:1;opacity:.9}
+.waves path{animation:drift 14s ease-in-out infinite alternate}
+.waves path:nth-child(2){animation-duration:19s;animation-delay:-4s}
+.waves path:nth-child(3){animation-duration:24s;animation-delay:-9s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-140px)}}
+@media (prefers-reduced-motion:reduce){.waves path{animation:none}.reveal{opacity:1!important;transform:none!important}}
+
+/* ---------- SEÇÕES ---------- */
+section{padding:5.5rem 5vw}
+.wrap{max-width:1100px;margin:0 auto}
+.section-head{margin-bottom:3rem;max-width:60ch}
+.section-head h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--verde-profundo)}
+.section-head p{margin-top:1rem;color:#4a564d}
+.reveal{opacity:0;transform:translateY(46px) scale(.985);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+.cards .reveal:nth-child(2){transition-delay:.07s}.cards .reveal:nth-child(3){transition-delay:.14s}.cards .reveal:nth-child(4){transition-delay:.21s}
+
+/* SOBRE */
+#sobre{background:var(--branco)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.sobre-foto{aspect-ratio:4/5;border-radius:180px 180px 16px 16px;background:linear-gradient(160deg,var(--verde-salvia),var(--verde-profundo));display:flex;align-items:center;justify-content:center;color:var(--areia-clara);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;text-align:center;padding:2rem;border:1px solid rgba(34,57,47,.15)}
+.credencial{display:inline-block;background:var(--areia);border-radius:99px;padding:.35rem 1rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-profundo);margin:.25rem .25rem 0 0}
+
+/* SERVIÇOS */
+#servicos{background:linear-gradient(180deg,var(--areia-clara),var(--branco))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
+.card{background:var(--branco);border:1px solid rgba(34,57,47,.1);border-radius:18px;padding:2rem 1.8rem;transition:transform .25s,box-shadow .25s;text-decoration:none;color:inherit;display:block}
+.card{position:relative}
+.card .num{position:absolute;top:1.5rem;right:1.6rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--dourado);opacity:.75}
+.card .mais{display:inline-block;margin-top:1rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado);font-weight:500}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(34,57,47,.12)}
+.card h3{font-size:1.45rem;color:var(--verde-profundo);margin-bottom:.6rem}
+.card p{font-size:.95rem;color:#4a564d}
+.card .tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dourado);display:block;margin-bottom:.8rem;font-weight:500}
+
+/* NOTA ÉTICA */
+.nota{background:var(--areia);border-radius:18px;padding:1.6rem 2rem;margin-top:2.5rem;font-size:.92rem;color:#43504a;border-left:3px solid var(--dourado)}
+
+/* BLOG */
+#blog{background:var(--areia-clara)}
+#blog .section-head h2{color:var(--verde-profundo)}
+#blog .section-head p{color:#4a564d}
+.post{background:var(--branco);border:1px solid rgba(34,57,47,.1);border-radius:18px;padding:1.8rem;transition:transform .3s,box-shadow .3s;text-decoration:none;display:block}
+.post:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(34,57,47,.12)}
+.post .data{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dourado)}
+.post h3{font-size:1.4rem;margin:.6rem 0;color:var(--verde-profundo)}
+.post p{font-size:.93rem;color:#4a564d}
+
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contato-item{margin-bottom:1.6rem}
+.contato-item .rotulo{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado);font-weight:500}
+.contato-item a{color:var(--verde-profundo);text-decoration:none;font-size:1.1rem}
+.contato-item a:hover{color:var(--dourado)}
+.mapa{border-radius:18px;overflow:hidden;border:1px solid rgba(34,57,47,.12);min-height:340px}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0}
+
+/* ÁREA INTERNA */
+.interna-link{font-size:.8rem;color:#8a948c;text-decoration:none;letter-spacing:.08em}
+.interna-link:hover{color:var(--dourado)}
+
+/* FOOTER */
+footer{background:var(--tinta);color:#9aa79e;padding:2.5rem 5vw;text-align:center;font-size:.85rem}
+footer .logo{color:var(--areia-clara);display:inline-block;margin-bottom:.8rem}
+
+/* WHATSAPP FLUTUANTE */
+.zap{position:fixed;bottom:1.4rem;right:1.4rem;z-index:99;background:#25d366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:30px;height:30px;fill:#fff}
+
+
+
+/* campo de ressonância — anéis pulsando atrás da foto */
+.campo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none}
+.campo span{position:absolute;width:80%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(176,137,74,.75);animation:ressoar 4.5s ease-out infinite}
+.campo span:nth-child(2){animation-delay:1.8s;border-color:rgba(125,146,132,.5)}
+.campo span:nth-child(3){animation-delay:3.6s;border-color:rgba(34,57,47,.35)}
+@keyframes ressoar{0%{transform:scale(.82);opacity:0}18%{opacity:1}100%{transform:scale(1.6);opacity:0}}
+/* orbes de energia flutuando no fundo do hero */
+.orbe{position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none;z-index:0}
+.orbe-1{width:460px;height:460px;background:radial-gradient(circle,rgba(176,137,74,.42),transparent 70%);top:12%;left:-6%;animation:flutuar 16s ease-in-out infinite alternate}
+.orbe-2{width:560px;height:560px;background:radial-gradient(circle,rgba(125,146,132,.48),transparent 70%);bottom:4%;right:-8%;animation:flutuar 21s ease-in-out infinite alternate-reverse}
+@keyframes flutuar{from{transform:translate(0,0) scale(1)}to{transform:translate(80px,-60px) scale(1.22)}}
+@media (prefers-reduced-motion:reduce){.campo span,.orbe{animation:none}.campo span{opacity:.25;transform:scale(1.1)}}
+
+
+/* colagem editorial flutuante */
+.colagem{position:relative;max-width:520px;margin-left:auto}
+.colagem::before{content:"";display:block;padding-top:122%}
+.pf{position:absolute}
+.pf img{width:100%;height:auto;display:block;box-shadow:0 26px 60px rgba(34,57,47,.22)}
+.pf-a{width:66%;top:4%;right:2%;z-index:2}
+.pf-a img{border-radius:190px 190px 22px 22px;border:6px solid var(--branco);animation:fl-a 7s ease-in-out infinite alternate}
+.pf-b{width:44%;bottom:0;left:0;z-index:3}
+.pf-b img{border-radius:20px;border:5px solid var(--branco);transform:rotate(-4deg);animation:fl-b 9s ease-in-out infinite alternate}
+.pf-c{width:30%;top:0;left:8%;z-index:1}
+.pf-c img{border-radius:50%;border:5px solid var(--branco);animation:fl-c 11s ease-in-out infinite alternate}
+.anel{position:absolute;right:-4%;top:38%;width:150px;height:150px;border:1.5px solid var(--dourado);border-radius:50%;opacity:.55;animation:fl-c 13s ease-in-out infinite alternate-reverse}
+@keyframes fl-a{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+@keyframes fl-b{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(-2.5deg) translateY(-14px)}}
+@keyframes fl-c{from{transform:translateY(0)}to{transform:translateY(-22px)}}
+@media (prefers-reduced-motion:reduce){.pf img,.anel{animation:none}}
+
+/* fotos */
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.hero-foto{position:relative}
+.hero-foto img{width:100%;height:auto;max-height:78vh;aspect-ratio:4/4.6;object-fit:cover;object-position:center 20%;border-radius:200px 200px 24px 24px;box-shadow:0 24px 60px rgba(34,57,47,.28);border:6px solid var(--branco);position:relative;z-index:2}
+.hero-foto::after{content:'';position:absolute;inset:-14px -14px auto auto;width:110px;height:110px;border:1px solid var(--dourado);border-radius:50%;opacity:.6;z-index:-1}
+.sobre-foto{padding:0;background:none;border:none}
+.sobre-foto img{width:100%;height:100%;object-fit:cover;border-radius:180px 180px 16px 16px;filter:grayscale(1);box-shadow:0 20px 50px rgba(30,39,33,.3)}
+.filosofia{background:linear-gradient(180deg,var(--branco),var(--areia));padding:5.5rem 5vw}
+.filosofia .wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:3.5rem;align-items:center;max-width:1000px}
+.filosofia-foto img{width:100%;height:auto;filter:grayscale(1);display:block;border-radius:170px 170px 20px 20px;border:6px solid var(--branco);box-shadow:0 24px 50px rgba(34,57,47,.2)}
+.filosofia-texto{display:flex;flex-direction:column;justify-content:center}
+.filosofia-texto blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-style:italic;line-height:1.35;color:var(--verde-profundo)}
+.filosofia-texto cite{display:block;margin-top:1.6rem;font-family:'Jost',sans-serif;font-style:normal;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado)}
+.pratica{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;margin-top:4rem;background:var(--branco);border:1px solid rgba(34,57,47,.1);border-radius:24px;overflow:hidden}
+.pratica img{width:100%;height:100%;object-fit:cover;display:block}
+.pratica-texto{padding:2.5rem}
+.pratica-texto h3{font-size:1.7rem;color:var(--verde-profundo);margin-bottom:.8rem}
+.pratica-texto p{font-size:.97rem;color:#4a564d}
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .colagem{max-width:330px;margin:0 auto}
+  .filosofia .wrap{grid-template-columns:1fr}
+  .filosofia-foto{max-width:300px;margin:0 auto}
+  .pratica{grid-template-columns:1fr}
+}
+
+
+/* linha de frequência animada */
+.freq{max-width:620px;margin:0 auto;opacity:1}
+.freq svg{width:100%;height:48px;display:block}
+.freq-p{stroke-dasharray:14 6;animation:fluir 3.5s linear infinite}
+@keyframes fluir{to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){.freq-p{animation:none}}
+.logo{display:flex;align-items:center;gap:.7rem}
+.logo img{height:44px;width:auto;display:block}
+.logo:hover img{transform:rotate(8deg)}
+.logo img{transition:transform .5s ease}
+footer .logo{justify-content:center}
+footer .logo img{height:38px}
+
+
+/* letreiro infinito */
+.marquee{overflow:hidden;padding:1.1rem 0;border-top:1px solid rgba(34,57,47,.12);border-bottom:1px solid rgba(34,57,47,.12);background:var(--areia)}
+.marquee-track{display:inline-flex;white-space:nowrap;animation:marq 26s linear infinite;will-change:transform}
+.marquee span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--verde-profundo);padding-right:2.6rem}
+.marquee span i{font-style:normal;color:var(--dourado);padding-right:2.6rem}
+.marquee.escuro{background:var(--verde-profundo);border-color:rgba(253,252,250,.15)}
+.marquee.escuro span{color:var(--areia-clara)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+/* foto do hero flutuando */
+
+
+/* cursor sensorial (somente desktop com mouse) */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none}
+  a,button,input,textarea{cursor:none}
+  .cur-dot{position:fixed;width:8px;height:8px;background:var(--dourado);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .25s ease}
+  .cur-halo{position:fixed;width:34px;height:34px;border:1.4px solid var(--verde-salvia);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s,background .3s}
+}
+@media (hover:none),(pointer:coarse){.cur-dot,.cur-halo{display:none}}
+@media (prefers-reduced-motion:reduce){.cur-dot,.cur-halo{display:none}body,a,button{cursor:auto}}
+
+/* seção sensorial interativa */
+#sentidos{background:linear-gradient(180deg,var(--branco),var(--areia-clara))}
+.sensorial{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(34,57,47,.12);background:radial-gradient(120% 120% at 50% 0%,var(--branco),var(--areia));height:min(58vh,460px);touch-action:none}
+.sensorial canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sensorial .estado{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--verde-salvia);pointer-events:none;transition:color .4s}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width:820px){
+  .nav-links{position:fixed;inset:0;background:var(--areia-clara);flex-direction:column;justify-content:center;gap:2.2rem;transform:translateX(100%);transition:transform .35s;font-size:1.1rem}
+  .nav-links.open{transform:none}
+  .hamburger{display:block;z-index:110}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .sobre-grid,.contato-grid{grid-template-columns:1fr;gap:2.5rem}
+  .sobre-foto{max-width:340px;margin:0 auto}
+  section{padding:4rem 6vw}
+}
+:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-halo" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="Monograma GS"><span>Glaucia <em>Soares</em><small>Práticas Integrativas em Saúde</small></span></a>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="menu">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#sentidos">Sentidos</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a class="nav-cta" href="https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa." target="_blank" rel="noopener">Agendar consulta</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="orbe orbe-1" aria-hidden="true"></div>
+  <div class="orbe orbe-2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+    <p class="eyebrow">Enfermagem Integrativa · São José do Rio Preto</p>
+    <h1>O cuidado que escuta o corpo <em>além dos sintomas</em></h1>
+    <p>Consulta integrativa personalizada que une a Enfermagem clássica às Práticas Integrativas e Complementares em Saúde — com análise bioinformacional, biorressonância e modulação do terreno biológico para promover equilíbrio e bem-estar.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="#servicos">Conhecer os serviços</a>
+    </div>
+    </div>
+    <div class="colagem">
+      <div class="campo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="anel" aria-hidden="true"></span>
+      <div class="pf pf-c" data-par="0.05"><img src="img/glaucia-oculos.jpg" alt="Glaucia Soares em retrato com óculos"></div>
+      <div class="pf pf-a" data-par="0.10"><img src="img/glaucia-hero.jpg" alt="Glaucia Soares, Enfermeira Integrativa, sorrindo"></div>
+      <div class="pf pf-b" data-par="0.16"><img src="img/glaucia-consultorio.jpg" alt="Glaucia Soares em pé no consultório"></div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,120 C240,60 480,180 720,120 C960,60 1200,180 1500,120 L1500,190 L0,190 Z" fill="rgba(125,146,132,.35)"/>
+    <path d="M0,140 C260,90 520,190 780,140 C1040,90 1300,190 1500,140 L1500,190 L0,190 Z" fill="rgba(34,57,47,.18)"/>
+    <path d="M0,160 C300,120 600,200 900,160 C1150,130 1350,190 1500,160 L1500,190 L0,190 Z" fill="rgba(176,137,74,.22)"/>
+  </svg>
+</header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Equilíbrio <i>✦</i></span><span>Escuta <i>✦</i></span><span>Bem-estar <i>✦</i></span><span>Terreno biológico <i>✦</i></span><span>Cuidado integral <i>✦</i></span><span>Biorressonância <i>✦</i></span><span>Autorregulação <i>✦</i></span><span>Vitalidade <i>✦</i></span><span>Equilíbrio <i>✦</i></span><span>Escuta <i>✦</i></span><span>Bem-estar <i>✦</i></span><span>Terreno biológico <i>✦</i></span><span>Cuidado integral <i>✦</i></span><span>Biorressonância <i>✦</i></span><span>Autorregulação <i>✦</i></span><span>Vitalidade <i>✦</i></span></div></div>
+
+<!-- ============ SOBRE ============ -->
+<section id="sobre">
+  <div class="wrap sobre-grid">
+    <div class="sobre-foto reveal">
+      <img data-par="0.07" src="img/glaucia-retrato.jpg" alt="Retrato de Glaucia Soares em preto e branco" width="820" height="872">
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Sobre</p>
+      <h2 class="section-head" style="margin-bottom:1.2rem;font-size:clamp(2rem,4.5vw,2.8rem);color:var(--verde-profundo)">Glaucia Soares</h2>
+      <p>Enfermeira com atuação clínica consolidada e especialização em Práticas Integrativas e Complementares em Saúde (PICS), Glaucia dedica-se a um modelo de cuidado que enxerga a pessoa por inteiro — corpo, mente e campo energético.</p>
+      <p style="margin-top:1rem">Em sua clínica no centro de São José do Rio Preto, integra a escuta atenta da Enfermagem clássica a tecnologias de análise biofísica e bioenergética, construindo protocolos personalizados de reequilíbrio e promoção da saúde.</p>
+      <div style="margin-top:1.4rem">
+        <span class="credencial">Enfermeira · COREN 101464</span>
+        <span class="credencial">Especialista em PICS</span>
+        <span class="credencial">Biofísica Aplicada à Saúde</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="freq" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0,20 Q25,4 50,20 T100,20 T150,20 Q162,34 175,20 Q181,8 187,20 T200,20 T250,20 T300,20 T350,20 Q362,2 375,20 Q381,32 387,20 T400,20 T450,20 T500,20 T550,20 T600,20" fill="none" stroke="url(#gfreq)" stroke-width="2.4" stroke-linecap="round" pathLength="100" class="freq-p"/><defs><linearGradient id="gfreq" x1="0" x2="1"><stop offset="0" stop-color="#7d9284" stop-opacity="0"/><stop offset=".5" stop-color="#b0894a"/><stop offset="1" stop-color="#7d9284" stop-opacity="0"/></linearGradient></defs></svg></div>
+    <div class="section-head reveal">
+      <p class="eyebrow">Serviços</p>
+      <h2>Um cuidado, muitas dimensões</h2>
+      <p>Cada atendimento parte de uma anamnese cuidadosa e evolui para o protocolo mais adequado ao seu momento.</p>
+    </div>
+    <div class="cards">
+      <a class="card reveal" href="servico-consulta-integrativa.html">
+        <span class="num">01/</span>
+        <span class="tag">Porta de entrada</span>
+        <h3>Consulta Integrativa Personalizada</h3>
+        <p>Anamnese completa e escuta dedicada para compreender sua história — a base de um plano de cuidado sob medida.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-mapeamento-bioinformacional.html">
+        <span class="num">02/</span>
+        <span class="tag">Análise de campo</span>
+        <h3>Mapeamento Bioinformacional</h3>
+        <p>Leitura do campo bioinformacional para revelar quais sistemas do organismo pedem mais atenção — e por onde começar.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-biorressonancia.html">
+        <span class="num">03/</span>
+        <span class="tag">Biorressonância</span>
+        <h3>Biorressonância Manual e Eletrônica</h3>
+        <p>Avaliação biofísica das respostas sutis do organismo, identificando sobrecargas e prioridades de cuidado.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-agua-vitalizada.html">
+        <span class="num">04/</span>
+        <span class="tag">Água vitalizada</span>
+        <h3>Terapia com Água Vitalizada</h3>
+        <p>Modulação biofísica por água vitalizada, em programas personalizados de suporte ao terreno biológico.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-toque-bioeletroquantico.html">
+        <span class="num">05/</span>
+        <span class="tag">Técnica manual</span>
+        <h3>Toque Bioeletroquântico</h3>
+        <p>Estimulação bioelétrica manual que une toque terapêutico, condução de frequências e mobilização tecidual.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-relaxamento-neurofuncional.html">
+        <span class="num">06/</span>
+        <span class="tag">Sistema nervoso</span>
+        <h3>Relaxamento e Modulação Neurofuncional</h3>
+        <p>Estímulo biofísico suave, em ambiente tranquilo, para desacelerar a mente e apoiar a regulação do sistema nervoso.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-terreno-biologico.html">
+        <span class="num">07/</span>
+        <span class="tag">Terreno biológico</span>
+        <h3>Limpeza e Modulação do Terreno</h3>
+        <p>Protocolo progressivo de organização funcional, apoiando os processos naturais de equilíbrio do organismo.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+      <a class="card reveal" href="servico-enfermagem-homecare.html">
+        <span class="num">08/</span>
+        <span class="tag">Enfermagem</span>
+        <h3>Enfermagem Clássica &amp; Homecare</h3>
+        <p>Consultas, procedimentos e orientações de Enfermagem, no consultório ou no conforto da sua casa.</p>
+        <span class="mais">Conhecer →</span>
+      </a>
+    </div>
+    <div class="pratica reveal">
+      <img data-par="0.07" src="img/glaucia-pratica.jpg" alt="Glaucia Soares apresentando um equipamento de biorressonância eletrônica" width="864" height="1184">
+      <div class="pratica-texto">
+        <p class="eyebrow">Na prática</p>
+        <h3>Tecnologia a serviço da escuta</h3>
+        <p>Os equipamentos de análise biofísica — da biorressonância eletrônica à leitura bioinformacional — não substituem o olhar clínico: ampliam a capacidade de compreender padrões de desequilíbrio e de acompanhar a evolução de cada protocolo.</p>
+        <p style="margin-top:.8rem">Cada leitura é interpretada à luz da anamnese e do contexto de vida de quem está sendo cuidado.</p>
+      </div>
+    </div>
+    <div class="nota reveal">
+      As práticas integrativas oferecidas são <strong>complementares</strong> e não substituem diagnóstico, tratamento ou acompanhamento médico. Todo cuidado é conduzido dentro do escopo legal da Enfermagem e das PICS reconhecidas.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILOSOFIA ============ -->
+<section class="filosofia" aria-label="Filosofia de cuidado">
+  <div class="wrap">
+    <div class="filosofia-foto">
+      <img data-par="0.07" src="img/glaucia-perfil.jpg" alt="Glaucia Soares em retrato de perfil, preto e branco" width="820" height="1123" loading="lazy">
+    </div>
+    <div class="filosofia-texto reveal">
+      <blockquote>&ldquo;Cuidar é enxergar a pessoa por inteiro — o que ela sente, o que ela vive e o que o seu campo silenciosamente comunica.&rdquo;</blockquote>
+      <cite>Glaucia Soares · Enfermeira Integrativa</cite>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Equilíbrio <i>✦</i></span><span>Escuta <i>✦</i></span><span>Bem-estar <i>✦</i></span><span>Terreno biológico <i>✦</i></span><span>Cuidado integral <i>✦</i></span><span>Biorressonância <i>✦</i></span><span>Autorregulação <i>✦</i></span><span>Vitalidade <i>✦</i></span><span>Equilíbrio <i>✦</i></span><span>Escuta <i>✦</i></span><span>Bem-estar <i>✦</i></span><span>Terreno biológico <i>✦</i></span><span>Cuidado integral <i>✦</i></span><span>Biorressonância <i>✦</i></span><span>Autorregulação <i>✦</i></span><span>Vitalidade <i>✦</i></span></div></div>
+
+<!-- ============ BLOG ============ -->
+<section id="blog">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="color:var(--dourado)">Blog</p>
+      <h2>Saúde Integrativa em pauta</h2>
+      <p>Artigos, notícias e novidades sobre PICS, bioenergética e o universo do cuidado integral.</p>
+    </div>
+    <div class="cards">
+      <a class="post reveal" href="#blog">
+        <span class="data">Em breve</span>
+        <h3>O que é o campo bioinformacional?</h3>
+        <p>Uma introdução acessível à leitura de campo e ao papel do mapeamento na prática integrativa.</p>
+      </a>
+      <a class="post reveal" href="#blog">
+        <span class="data">Em breve</span>
+        <h3>PICS: o que a ciência já reconhece</h3>
+        <p>Como as Práticas Integrativas e Complementares se consolidaram no cuidado em saúde no Brasil.</p>
+      </a>
+      <a class="post reveal" href="#blog">
+        <span class="data">Em breve</span>
+        <h3>Água vitalizada e detoxificação</h3>
+        <p>Entenda a proposta da água vitalizada e o conceito de modulação do terreno biológico.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SENTIDOS ============ -->
+<section id="sentidos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Sentidos</p>
+      <h2>Toque o campo</h2>
+      <p>Uma pequena experiência: mova o mouse — ou deslize o dedo — e veja as partículas responderem ao seu movimento, como o organismo responde ao cuidado.</p>
+    </div>
+    <div class="sensorial reveal" id="sensorialBox">
+      <canvas id="sensorialCanvas"></canvas>
+      <p class="estado" id="sensorialEstado">O campo está em repouso</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section id="contato">
+  <div class="wrap">
+    <div class="freq" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0,20 Q25,4 50,20 T100,20 T150,20 Q162,34 175,20 Q181,8 187,20 T200,20 T250,20 T300,20 T350,20 Q362,2 375,20 Q381,32 387,20 T400,20 T450,20 T500,20 T550,20 T600,20" fill="none" stroke="url(#gfreq)" stroke-width="2.4" stroke-linecap="round" pathLength="100" class="freq-p"/><defs><linearGradient id="gfreq" x1="0" x2="1"><stop offset="0" stop-color="#7d9284" stop-opacity="0"/><stop offset=".5" stop-color="#b0894a"/><stop offset="1" stop-color="#7d9284" stop-opacity="0"/></linearGradient></defs></svg></div>
+    <div class="section-head reveal">
+      <p class="eyebrow">Contato</p>
+      <h2>Agende seu atendimento</h2>
+    </div>
+    <div class="contato-grid">
+      <div class="reveal">
+        <div class="contato-item">
+          <p class="rotulo">WhatsApp</p>
+          <a href="https://wa.me/5517996823466" target="_blank" rel="noopener">(17) 99682-3466</a>
+        </div>
+        <div class="contato-item">
+          <p class="rotulo">Instagram</p>
+          <a href="https://instagram.com/terapiaglau" target="_blank" rel="noopener">@terapiaglau</a>
+        </div>
+        <div class="contato-item">
+          <p class="rotulo">Endereço</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Volunt%C3%A1rios+de+S%C3%A3o+Paulo+3180+S%C3%A3o+Jos%C3%A9+do+Rio+Preto" target="_blank" rel="noopener">
+            Edifício Calil Buchala, Sala 122<br>
+            Rua Voluntários de São Paulo, 3180 — Centro<br>
+            São José do Rio Preto/SP
+          </a>
+        </div>
+        <div class="contato-item">
+          <p class="rotulo">Horário de atendimento</p>
+          <p>Tardes, mediante agendamento</p>
+        </div>
+      </div>
+      <div class="mapa reveal">
+        <iframe title="Mapa — localização da clínica" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+Volunt%C3%A1rios+de+S%C3%A3o+Paulo,+3180,+S%C3%A3o+Jos%C3%A9+do+Rio+Preto+-+SP&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="Monograma GS"><span>Glaucia <em>Soares</em><small style="color:#7d9284">Práticas Integrativas em Saúde</small></span></a>
+  <p style="margin-top:.6rem">Enfermagem Integrativa · COREN 101464<br>São José do Rio Preto/SP</p>
+  <p style="margin-top:1rem"><a class="interna-link" href="#" title="Acesso restrito">· Área interna ·</a></p>
+</footer>
+
+<a class="zap" href="https://wa.me/5517996823466?text=Ol%C3%A1%2C%20Glaucia!%20Gostaria%20de%20agendar%20uma%20consulta%20integrativa." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 18.1c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.29z"/></svg>
+</a>
+
+<script>
+// Menu mobile
+const nav=document.getElementById('nav'),ham=document.getElementById('hamburger'),menu=document.getElementById('menu');
+ham.addEventListener('click',()=>{const open=menu.classList.toggle('open');ham.classList.toggle('open',open);ham.setAttribute('aria-expanded',open)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');ham.classList.remove('open')}));
+// Sombra da nav ao rolar
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+// Revelação suave ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ===== cursor sensorial =====
+if(matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const dot=document.querySelector('.cur-dot'),halo=document.querySelector('.cur-halo');
+  let mx=innerWidth/2,my=innerHeight/2,px=mx,py=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+  (function anima(){px+=(mx-px)*.15;py+=(my-py)*.15;halo.style.left=px+'px';halo.style.top=py+'px';requestAnimationFrame(anima);})();
+  document.querySelectorAll('a,button,.card,.post,.zap').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{halo.style.width='58px';halo.style.height='58px';halo.style.borderColor='var(--dourado)';halo.style.background='rgba(176,137,74,.06)';dot.style.transform='translate(-50%,-50%) scale(1.7)';});
+    el.addEventListener('mouseleave',()=>{halo.style.width='34px';halo.style.height='34px';halo.style.borderColor='var(--verde-salvia)';halo.style.background='transparent';dot.style.transform='translate(-50%,-50%) scale(1)';});
+  });
+}
+// ===== campo sensorial interativo =====
+(function(){
+  const box=document.getElementById('sensorialBox'),cv=document.getElementById('sensorialCanvas'),est=document.getElementById('sensorialEstado');
+  if(!box||!cv)return;
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ctx=cv.getContext('2d');
+  let W=0,H=0,parts=[],ondas=[],ativo=false,rodando=false;
+  const M={x:null,y:null,on:false};
+  const CORES=['125,146,132','176,137,74','34,57,47'];
+  function dim(){W=box.clientWidth;H=box.clientHeight;cv.width=W;cv.height=H;povoar();}
+  function povoar(){parts=[];const q=Math.floor(W*H/11000);for(let i=0;i<q;i++)parts.push(nova());}
+  function nova(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+0.8,vx:(Math.random()-.5)*.25,vy:-(Math.random()*.35+.08),a:Math.random()*.5+.18,cor:CORES[Math.random()*3|0],ang:Math.random()*6.28,giro:Math.random()*.012};}
+  function passo(p){p.ang+=p.giro;p.x+=p.vx+Math.sin(p.ang)*.09;p.y+=p.vy;
+    if(M.on&&M.x!==null){const dx=p.x-M.x,dy=p.y-M.y,d=Math.hypot(dx,dy);
+      if(d<110){const f=(110-d)/110,an=Math.atan2(dy,dx);p.x+=Math.cos(an)*f*2.4;p.y+=Math.sin(an)*f*2.4;p.al=Math.min((p.al||p.a)*1.6,.95);}else{p.al=(p.al||p.a)+(p.a-(p.al||p.a))*.05;}}
+    else p.al=(p.al||p.a)+(p.a-(p.al||p.a))*.05;
+    if(p.y<-8||p.x<-8||p.x>W+8){Object.assign(p,nova());p.y=H+4;}}
+  function desenha(){ctx.clearRect(0,0,W,H);
+    for(const p of parts){passo(p);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=`rgba(${p.cor},${p.al||p.a})`;ctx.fill();}
+    for(let i=ondas.length-1;i>=0;i--){const o=ondas[i];o.r+=o.v;o.a=.5*(1-o.r/o.max);
+      if(o.a<=0){ondas.splice(i,1);continue;}
+      ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.28);ctx.strokeStyle=`rgba(176,137,74,${o.a})`;ctx.lineWidth=1.3;ctx.stroke();}
+    if(rodando)requestAnimationFrame(desenha);}
+  function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;M.x=t.clientX-r.left;M.y=t.clientY-r.top;}
+  function liga(e){M.on=true;pos(e);if(est){est.textContent='O campo responde ao seu toque';est.style.color='var(--dourado)';}}
+  function move(e){if(M.on){pos(e);if(e.touches)e.preventDefault();}}
+  function desliga(){M.on=false;M.x=M.y=null;if(est){est.textContent='O campo está em repouso';est.style.color='var(--verde-salvia)';}}
+  function pulso(e){pos(e);ondas.push({x:M.x,y:M.y,r:1,max:Math.random()*80+55,v:Math.random()*1.4+1.1,a:.5});}
+  box.addEventListener('mouseenter',liga);box.addEventListener('mousemove',move);box.addEventListener('mouseleave',desliga);box.addEventListener('click',pulso);
+  box.addEventListener('touchstart',e=>{liga(e);pulso(e);},{passive:true});
+  box.addEventListener('touchmove',move,{passive:false});
+  box.addEventListener('touchend',desliga);
+  addEventListener('resize',dim,{passive:true});
+  const vig=new IntersectionObserver(es=>{es.forEach(en=>{ativo=en.isIntersecting;
+    if(ativo&&!rodando){rodando=true;requestAnimationFrame(desenha);}
+    if(!ativo)rodando=false;});},{threshold:.05});
+  dim();
+  if(reduz){for(const p of parts){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=`rgba(${p.cor},${p.a})`;ctx.fill();}}
+  else vig.observe(box);
+})();
+
+
+// parallax suave nas imagens
+const pars=[...document.querySelectorAll('[data-par]')];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && pars.length){
+  const upd=()=>{const vh=innerHeight;for(const el of pars){const r=el.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)continue;const off=(r.top+r.height/2-vh/2)*parseFloat(el.dataset.par);el.style.transform=`translateY(${off.toFixed(1)}px)`;}};
+  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  addEventListener('resize',()=>requestAnimationFrame(upd),{passive:true});
+  upd();
+}
+
+</script>
+</body>
+</html>
